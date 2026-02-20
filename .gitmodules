@@ -1,0 +1,3 @@
+[submodule "fprime-project/fprime"]
+	path = fprime-project/fprime
+	url = https://github.com/nasa/fprime.git
