@@ -1,0 +1,20 @@
+# --- F' Specific ---
+# Ignore tous les répertoires de build (native, cross-compilation, etc.)
+**/build-*/
+**/bin/
+
+# --- Python ---
+# Ignore l'environnement virtuel et les fichiers de cache
+venv/
+.venv/
+**/__pycache__/
+*.pyc
+
+# --- OS & IDE ---
+# Ignore les fichiers système et les configs VS Code personnelles
+.vscode/
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
