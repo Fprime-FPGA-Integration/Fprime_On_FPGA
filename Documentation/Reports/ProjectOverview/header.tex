@@ -1,0 +1,94 @@
+% --- PACKAGES ---
+\usepackage{graphicx}
+\usepackage{titling}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+\renewcommand{\UrlFont}{\color{blue}\ttfamily}
+
+\usepackage{float}
+\let\origfigure\figure
+\let\endorigfigure\endfigure
+\renewenvironment{figure}[1][H]%
+  {\origfigure[H]}%
+  {\endorigfigure}
+
+
+% --- CODE STYLE (encadré façon VS Code) ---
+\lstset{
+  frame=single,
+  framerule=0.8pt,
+  rulecolor=\color{black},
+  backgroundcolor=\color{gray!10},
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  tabsize=2
+}
+
+% --- PAGE STYLE (footer + header) ---
+\pagestyle{fancy}
+\fancyhf{} % clear all
+\renewcommand{\headrulewidth}{0pt} % no header line
+
+% Footer :
+\fancyfoot[C]{\thepage}               % numéro centré
+% Optionnel :
+% \fancyfoot[L]{HEPIA Geneva}         % texte à gauche
+% \fancyfoot[R]{AC03 - CyberSecurity} % texte à droite
+
+% --- LOGOS + TITRE CENTRÉ (version border-left / border-right) ---
+\pretitle{
+  \vspace*{-2cm} % remonte légèrement
+
+  \noindent
+  \begin{minipage}{0.49\textwidth}
+    \includegraphics[width=0.6\textwidth]{logos/logo_left.png}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}{0.49\textwidth}
+    \raggedleft
+    \includegraphics[width=0.6\textwidth]{logos/logo_right.png}
+  \end{minipage}
+
+  \vspace{1cm}
+
+  \begin{center}\Huge
+}
+\posttitle{
+  \end{center}
+    
+  
+  \vspace{0.5cm} % espace avant le contenu
+}
+
+
+% Auteur centré
+\preauthor{\begin{center}\large}
+\postauthor{
+  \end{center}
+  
+  % --- Ligne sous le titre ---
+  \vspace{0.3cm}
+  \begin{center}
+    \rule{1\textwidth}{0.5pt}  % largeur 60% — épaisseur 0.5pt
+  \end{center}
+}
+
+\newenvironment{customabstract}{
+  \vspace{-1.2cm} % enlève l’espace au-dessus
+  \begin{center}
+    {\bfseries Abstract}\\[4pt]
+    \begin{minipage}{0.8\textwidth}
+}{
+    \end{minipage}\\[4pt]
+    \rule{1\textwidth}{0.5pt}
+  \end{center}
+  \vspace{0.3cm}
+}
